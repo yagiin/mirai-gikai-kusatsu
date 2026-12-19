@@ -113,8 +113,9 @@ function parseOriginatingHouse(value: string | undefined, row: number) {
   const type = required(value, "originating_type", row);
   if (type === "mayor") return "HR" as const;
   if (type === "member") return "HC" as const;
+  if (type === "petition") return "PETITION" as const;
   throw new Error(
-    `${row}行目: originating_typeはmayorまたはmemberにしてください`
+    `${row}行目: originating_typeはmayor・member・petitionのいずれかにしてください`
   );
 }
 
@@ -231,7 +232,11 @@ export function serializeBillCsv(rows: BillCsvRow[]) {
       row.publishStatus,
       row.isFeatured,
       row.isReviewCompleted,
-      row.originatingHouse === "HR" ? "mayor" : "member",
+      row.originatingHouse === "PETITION"
+        ? "petition"
+        : row.originatingHouse === "HR"
+          ? "mayor"
+          : "member",
       row.sessionSlug,
       row.slug,
       row.sourceUrl,

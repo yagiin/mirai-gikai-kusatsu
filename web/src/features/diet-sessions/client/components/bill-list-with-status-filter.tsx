@@ -41,8 +41,8 @@ export function BillListWithStatusFilter({ bills }: Props) {
 
   const statusFilters: { key: StatusFilter; label: string; count: number }[] = [
     { key: "all", label: "ALL", count: counts.all },
-    { key: "enacted", label: "可決", count: counts.enacted },
-    { key: "rejected", label: "否決", count: counts.rejected },
+    { key: "enacted", label: "可決・採択", count: counts.enacted },
+    { key: "rejected", label: "否決・不採択", count: counts.rejected },
     { key: "other", label: "その他", count: counts.other },
   ];
 

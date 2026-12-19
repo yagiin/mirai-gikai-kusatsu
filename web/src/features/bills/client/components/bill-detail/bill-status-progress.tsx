@@ -106,7 +106,7 @@ export function BillStatusProgress({
   const orderedSteps = getOrderedSteps(originatingHouse, BASE_STEPS);
   const progressWidth = calculateProgressWidth(currentStep);
 
-  const statusMessage = getStatusMessage(status, statusNote);
+  const statusMessage = getStatusMessage(status, statusNote, originatingHouse);
 
   return (
     <>

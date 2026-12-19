@@ -1,18 +1,22 @@
-import type { BillStatusEnum } from "../types";
+import { getDecisionLabel } from "@mirai-gikai/shared/bill-matter";
+import type { BillStatusEnum, HouseEnum } from "../types";
 
 /** カード用の簡略化されたステータスラベルを取得 */
-export function getCardStatusLabel(status: BillStatusEnum): string {
+export function getCardStatusLabel(
+  status: BillStatusEnum,
+  originatingHouse?: HouseEnum
+): string {
   switch (status) {
     case "introduced":
     case "in_originating_house":
     case "in_receiving_house":
       return "審議中";
     case "enacted":
-      return "可決";
+      return getDecisionLabel("enacted", originatingHouse);
     case "rejected":
-      return "否決";
+      return getDecisionLabel("rejected", originatingHouse);
     default:
-      return "議案提出前";
+      return originatingHouse === "PETITION" ? "請願提出前" : "議案提出前";
   }
 }
 

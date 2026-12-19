@@ -44,3 +44,12 @@ describe("getStatusVariant", () => {
     expect(getStatusVariant("preparing")).toBe("muted");
   });
 });
+
+describe("petition labels", () => {
+  it("shows adoption labels only after the final plenary decision", () => {
+    expect(getCardStatusLabel("in_receiving_house", "PETITION")).toBe("審議中");
+    expect(getCardStatusLabel("enacted", "PETITION")).toBe("採択");
+    expect(getCardStatusLabel("rejected", "PETITION")).toBe("不採択");
+    expect(getCardStatusLabel("preparing", "PETITION")).toBe("請願提出前");
+  });
+});

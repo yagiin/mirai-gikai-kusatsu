@@ -70,7 +70,8 @@ const csvFields: ManualTableRow[] = [
   {
     label: "originating_type",
     example: "mayor",
-    description: "市長提出ならmayor、議員提出ならmemberを入力します。",
+    description:
+      "市長提出はmayor、議員提出はmember、請願はpetitionを入力します。",
   },
   {
     label: "session_slug",

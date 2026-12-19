@@ -93,3 +93,14 @@ existing-id,議第2号,enacted,可決,予算常任委員会,2026-06-02,draft,fal
     expect(serializeBillCsv([])).toBe(`\uFEFF${header}\n\n`);
   });
 });
+
+describe("petition CSV", () => {
+  it("preserves petition type through CSV export and import", () => {
+    const csv =
+      header +
+      "\n,請願第1号,in_receiving_house,産業建設常任委員会で採択,産業建設常任委員会,2026-11-10,published,false,false,petition,r8-11-teireikai,seigan-1,https://example.com/petition.pdf,請願第1号,概要,本文,,,\n";
+    const rows = parseBillCsv(csv);
+    expect(rows[0].originatingHouse).toBe("PETITION");
+    expect(parseBillCsv(serializeBillCsv(rows))).toEqual(rows);
+  });
+});

@@ -16,7 +16,10 @@ interface CompactBillCardProps {
  */
 export function CompactBillCard({ bill, className }: CompactBillCardProps) {
   const displayTitle = bill.bill_content?.title || bill.name;
-  const statusLabel = bill.status === "enacted" ? "可決" : "提出";
+  const submittedDateLabel =
+    bill.status === "enacted" && bill.originating_house !== "PETITION"
+      ? "可決"
+      : "提出";
 
   return (
     <Card
@@ -24,7 +27,7 @@ export function CompactBillCard({ bill, className }: CompactBillCardProps) {
     >
       <div className="flex">
         {/* コンテンツエリア */}
-        <div className="flex-1 p-4 flex flex-col gap-2">
+        <div className="flex-1 min-w-0 p-4 flex flex-col gap-2">
           <h3 className="font-bold text-[15px] leading-[1.6] line-clamp-2">
             {displayTitle}
             {bill.is_review_completed && (
@@ -35,15 +38,19 @@ export function CompactBillCard({ bill, className }: CompactBillCardProps) {
             )}
           </h3>
           <div className="flex min-w-0 items-center gap-3">
-            <BillStatusBadge status={bill.status} className="w-fit" />
+            <BillStatusBadge
+              originatingHouse={bill.originating_house}
+              status={bill.status}
+              className="w-fit"
+            />
             {bill.committee_name && (
               <span className="truncate text-xs text-muted-foreground">
                 所管委員会：{bill.committee_name}
               </span>
             )}
             {bill.submitted_date && (
-              <span className="text-xs text-muted-foreground">
-                {formatDateWithDots(bill.submitted_date)} {statusLabel}
+              <span className="text-xs text-muted-foreground whitespace-nowrap">
+                {formatDateWithDots(bill.submitted_date)} {submittedDateLabel}
               </span>
             )}
           </div>

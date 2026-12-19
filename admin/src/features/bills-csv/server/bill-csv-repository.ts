@@ -44,7 +44,7 @@ export async function importBills(
     publish_status: "draft" | "published" | "coming_soon";
     is_featured: boolean;
     is_review_completed: boolean;
-    originating_house: "HR" | "HC";
+    originating_house: "HR" | "HC" | "PETITION";
     diet_session_id: string;
     slug: string | null;
     shugiin_url: string | null;

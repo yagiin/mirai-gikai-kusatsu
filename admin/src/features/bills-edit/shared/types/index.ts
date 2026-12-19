@@ -35,7 +35,7 @@ const billBaseSchema = z.object({
     "enacted",
     "rejected",
   ]),
-  originating_house: z.enum(["HR", "HC"]),
+  originating_house: z.enum(["HR", "HC", "PETITION"]),
   committee_name: z
     .string()
     .refine((val) => BILL_COMMITTEE_NAME_VALUES.has(val), {

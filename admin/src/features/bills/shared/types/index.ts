@@ -1,3 +1,7 @@
+import {
+  getDecisionLabel,
+  SUBMISSION_LABELS,
+} from "@mirai-gikai/shared/bill-matter";
 import type { Database } from "@mirai-gikai/supabase";
 
 export type Bill = Database["public"]["Tables"]["bills"]["Row"];
@@ -51,15 +55,12 @@ export const BILL_STATUS_ORDER: Record<BillStatus, number> = {
 };
 
 // House display mapping
-export const HOUSE_LABELS: Record<OriginatingHouse, string> = {
-  HR: "市長提出",
-  HC: "議員提出",
-};
+export const HOUSE_LABELS = SUBMISSION_LABELS;
 
 // ステータスを日本語ラベルに変換する関数
 export function getBillStatusLabel(
   status: BillStatus,
-  _originatingHouse?: OriginatingHouse | null
+  originatingHouse?: OriginatingHouse | null
 ): string {
   switch (status) {
     case "preparing":
@@ -71,9 +72,9 @@ export function getBillStatusLabel(
     case "in_receiving_house":
       return "本会議審議中";
     case "enacted":
-      return "可決";
+      return getDecisionLabel("enacted", originatingHouse);
     case "rejected":
-      return "否決";
+      return getDecisionLabel("rejected", originatingHouse);
     default:
       return status;
   }

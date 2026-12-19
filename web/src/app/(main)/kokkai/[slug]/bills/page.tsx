@@ -14,8 +14,8 @@ export async function generateMetadata({ params }: Props) {
   }
 
   return {
-    title: `${session.name}の議案一覧 | みらい議会＠草津市`,
-    description: `${session.name}（${session.start_date}〜${session.end_date}）に提出された議案の一覧です。`,
+    title: `${session.name}の議案・請願一覧 | みらい議会＠草津市`,
+    description: `${session.name}（${session.start_date}〜${session.end_date}）に提出された議案・請願の一覧です。`,
   };
 }
 

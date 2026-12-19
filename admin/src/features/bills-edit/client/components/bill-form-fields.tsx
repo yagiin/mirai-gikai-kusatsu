@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertTriangle } from "lucide-react";
-import type { Control } from "react-hook-form";
+import { type Control, useWatch } from "react-hook-form";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   FormControl,
@@ -22,6 +22,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import {
   type BillStatus,
+  getBillStatusLabel,
   HOUSE_LABELS,
   type OriginatingHouse,
 } from "@/features/bills/shared/types";
@@ -59,6 +60,7 @@ export function BillFormFields({
   billId,
   dietSessions,
 }: BillFormFieldsProps) {
+  const originatingHouse = useWatch({ control, name: "originating_house" });
   return (
     <>
       <FormField
@@ -94,7 +96,7 @@ export function BillFormFields({
                 <SelectContent>
                   {BILL_STATUS_OPTIONS.map((option) => (
                     <SelectItem key={option.value} value={option.value}>
-                      {option.label}
+                      {getBillStatusLabel(option.value, originatingHouse)}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -120,7 +122,7 @@ export function BillFormFields({
           name="originating_house"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>提出者 *</FormLabel>
+              <FormLabel>案件の区分・提出者 *</FormLabel>
               <Select onValueChange={field.onChange} defaultValue={field.value}>
                 <FormControl>
                   <SelectTrigger>
@@ -135,7 +137,9 @@ export function BillFormFields({
                   ))}
                 </SelectContent>
               </Select>
-              <FormDescription>議案の提出者を選択してください</FormDescription>
+              <FormDescription>
+                市長提出・議員提出・請願から選択してください
+              </FormDescription>
               <FormMessage />
             </FormItem>
           )}

@@ -8,6 +8,10 @@
     "test:watch": "vitest"
   },
   "exports": {
+    "./bill-matter": {
+      "types": "./src/bill-matter/bill-matter.ts",
+      "default": "./src/bill-matter/bill-matter.ts"
+    },
     "./session-documents": {
       "types": "./src/session-documents/session-documents.ts",
       "default": "./src/session-documents/session-documents.ts"

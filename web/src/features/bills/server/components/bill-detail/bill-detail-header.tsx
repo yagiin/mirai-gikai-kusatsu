@@ -62,7 +62,11 @@ export async function BillDetailHeader({
           </h1>
         )}
         <div className="flex flex-row gap-4">
-          <BillStatusBadge status={bill.status} className="w-fit" />
+          <BillStatusBadge
+            originatingHouse={bill.originating_house}
+            status={bill.status}
+            className="w-fit"
+          />
           <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
             {bill.submitted_date && (
               <time>{formatDateWithDots(bill.submitted_date)} 提出</time>

@@ -134,3 +134,15 @@ describe("getCurrentStep", () => {
     expect(getCurrentStep("rejected")).toBe(4);
   });
 });
+
+test("petition submission uses its own label and retains committee/plenary steps", () => {
+  expect(getOrderedSteps("PETITION", BASE_STEPS)[0].label).toBe("請願\n提出");
+  expect(getOrderedSteps("PETITION", BASE_STEPS).slice(1)).toEqual(
+    BASE_STEPS.slice(1)
+  );
+  expect(getCurrentStep("in_receiving_house")).toBe(3);
+});
+
+test("unsubmitted petitions use the petition label", () => {
+  expect(getStatusMessage("preparing", null, "PETITION")).toBe("請願提出前");
+});

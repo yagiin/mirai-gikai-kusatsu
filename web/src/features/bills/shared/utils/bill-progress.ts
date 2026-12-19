@@ -18,9 +18,12 @@ const PROGRESS_RATIOS = [0, 1 / 8, 3 / 8, 5 / 8, 1] as const;
  */
 export function getStatusMessage(
   status: BillStatusEnum,
-  statusNote: string | null | undefined
+  statusNote: string | null | undefined,
+  originatingHouse?: HouseEnum
 ): string {
-  if (status === "preparing") return "議案提出前";
+  if (status === "preparing") {
+    return originatingHouse === "PETITION" ? "請願提出前" : "議案提出前";
+  }
   return statusNote || "";
 }
 
@@ -40,10 +43,15 @@ export function getStepState(
  * 市議会向けの審議ステップを返す
  */
 export function getOrderedSteps(
-  _originatingHouse: HouseEnum,
+  originatingHouse: HouseEnum,
   baseSteps: readonly { readonly label: string }[]
 ): { label: string }[] {
-  return baseSteps.map((step) => ({ label: step.label }));
+  return baseSteps.map((step, index) => ({
+    label:
+      originatingHouse === "PETITION" && index === 0
+        ? "請願\n提出"
+        : step.label,
+  }));
 }
 
 /**

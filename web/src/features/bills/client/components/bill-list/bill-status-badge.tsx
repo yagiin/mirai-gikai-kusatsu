@@ -1,5 +1,5 @@
 import { Badge } from "@/components/ui/badge";
-import type { BillStatusEnum } from "../../../shared/types";
+import type { BillStatusEnum, HouseEnum } from "../../../shared/types";
 import {
   getCardStatusLabel,
   getStatusVariant,
@@ -7,13 +7,18 @@ import {
 
 interface BillStatusBadgeProps {
   status: BillStatusEnum;
+  originatingHouse?: HouseEnum;
   className?: string;
 }
 
-export function BillStatusBadge({ status, className }: BillStatusBadgeProps) {
+export function BillStatusBadge({
+  status,
+  originatingHouse,
+  className,
+}: BillStatusBadgeProps) {
   return (
     <Badge variant={getStatusVariant(status)} className={className}>
-      {getCardStatusLabel(status)}
+      {getCardStatusLabel(status, originatingHouse)}
     </Badge>
   );
 }
